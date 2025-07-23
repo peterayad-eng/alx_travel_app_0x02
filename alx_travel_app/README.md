@@ -5,25 +5,45 @@ A Django-based backend for an Airbnb-style rental platform. This project is buil
 ## 📁 Project Structure
 
 alx_travel_app_0x00/
+
 ├── alx_travel_app/
+
 │ ├── alx_travel_app/
+
 │ │ ├── init.py
+
 │ │ ├── asgi.py
+
 │ │ ├── settings.py
+
 │ │ ├── urls.py
+
 │ │ ├── wsgi.py
+
 │ │ └── requirement.txt
+
 │ ├── listings/
+
 │ │ ├── init.py
+
 │ │ ├── admin.py
+
 │ │ ├── apps.py
+
 │ │ ├── models.py
+
 │ │ ├── views.py
+
 │ │ ├── serializers.py
+
 │ │ ├── urls.py
+
 │ │ ├── tests.py
+
 │ │ └── management/
+
 │ └── manage.py
+
 
 ---
 
