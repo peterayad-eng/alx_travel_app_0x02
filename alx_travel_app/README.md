@@ -111,3 +111,21 @@ python manage.py seed_listings
 ```bash
 python manage.py runserver
 ```
+
+---
+
+## API Endpoints
+
+### Listings
+- `GET /api/listings/` - List all available properties
+- `POST /api/listings/` - Create new property listing
+- `GET /api/listings/{id}/` - Get specific listing
+- `PUT /api/listings/{id}/` - Update listing
+- `DELETE /api/listings/{id}/` - Remove listing
+
+### Bookings
+- `GET /api/bookings/` - List your bookings
+- `POST /api/bookings/` - Create new booking
+
+---
+
