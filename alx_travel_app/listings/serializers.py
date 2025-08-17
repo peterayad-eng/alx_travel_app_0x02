@@ -44,3 +44,20 @@ class ReviewSerializer(serializers.ModelSerializer):
         fields = ['review_id', 'listing', 'user', 'rating', 'comment', 'created_at']
         read_only_fields = ['created_at']
 
+class PaymentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Payment
+        fields = [
+            'payment_id',
+            'amount',
+            'status',
+            'payment_method',
+            'transaction_reference',
+            'created_at'
+        ]
+        read_only_fields = [
+            'payment_id',
+            'status',
+            'transaction_reference',
+            'created_at'
+        ]

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Confirmation</title>
+</head>
+<body>
+    <h2>Payment Confirmation</h2>
+    <p>Hello {{ payment.booking.user_id.first_name }},</p>
+    
+    <p>Your payment for booking #{{ payment.booking.booking_id }} has been successfully processed.</p>
+    
+    <h3>Payment Details:</h3>
+    <ul>
+        <li>Amount: {{ payment.amount }}</li>
+        <li>Transaction Reference: {{ payment.transaction_reference }}</li>
+        <li>Payment Method: {{ payment.get_payment_method_display }}</li>
+        <li>Status: {{ payment.get_status_display }}</li>
+    </ul>
+    
+    <h3>Booking Details:</h3>
+    <ul>
+        <li>Listing: {{ payment.booking.listing_id.name }}</li>
+        <li>Location: {{ payment.booking.listing_id.location }}</li>
+        <li>Check-in: {{ payment.booking.start_date }}</li>
+        <li>Check-out: {{ payment.booking.end_date }}</li>
+    </ul>
+    
+    <p>Thank you for choosing our service!</p>
+</body>
+</html>
+

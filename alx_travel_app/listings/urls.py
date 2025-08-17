@@ -22,5 +22,7 @@ schema_view = get_schema_view(
 urlpatterns = [
     path('', include(router.urls)),
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+    path('bookings/<uuid:booking_id>/initiate/', initiate_payment, name='initiate-payment'),
+    path('webhook/', chapa_webhook, name='chapa-webhook'),
 ]
 
