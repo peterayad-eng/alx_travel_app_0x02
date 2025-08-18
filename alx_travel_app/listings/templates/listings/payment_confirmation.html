@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Confirmation</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { color: #2c3e50; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .content { margin: 20px 0; }
+        .footer { font-size: 0.9em; color: #7f8c8d; margin-top: 20px; }
+        .details { background: #f9f9f9; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Payment Confirmed</h1>
+        </div>
+        
+        <div class="content">
+            <p>Dear {{ user.first_name }},</p>
+            
+            <p>Your payment for <strong>{{ listing.name }}</strong> has been successfully processed.</p>
+            
+            <div class="details">
+                <h3>Booking Details:</h3>
+                <p><strong>Booking ID:</strong> #{{ booking.booking_id }}</p>
+                <p><strong>Amount Paid:</strong> {{ payment.amount }} {{ payment.currency }}</p>
+                <p><strong>Dates:</strong> {{ booking.start_date|date:"M j, Y" }} to {{ booking.end_date|date:"M j, Y" }}</p>
+                <p><strong>Location:</strong> {{ listing.location }}</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>If you have any questions, please contact our support team at <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p>
+            <p>Thank you for choosing our service!</p>
+        </div>
+    </div>
+</body>
+</html>
+

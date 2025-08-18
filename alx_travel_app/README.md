@@ -1,116 +1,108 @@
-# 🏡 alx_travel_app_0x00
+#   ALX Travel App with Payment Integration
 
-A Django-based backend for an Airbnb-style rental platform. This project is built as part of the **ALX Backend Specialization** and demonstrates modular architecture, database modeling, RESTful APIs, and testing.
+A Django-based backend for an Airbnb-style rental platform with Chapa payment integration. This project demonstrates:
 
-## 📁 Project Structure
+- Modular architecture
+- RESTful APIs with DRF
+- Payment gateway integration
+- Async task processing
+- Comprehensive testing
 
-alx_travel_app_0x00/
+## Project Structure
 
+alx_travel_app/
 ├── alx_travel_app/
-
-│ ├── alx_travel_app/
-
-│ │ ├── init.py
-
-│ │ ├── asgi.py
-
-│ │ ├── settings.py
-
-│ │ ├── urls.py
-
-│ │ ├── wsgi.py
-
-│ │ └── requirement.txt
-
-│ ├── listings/
-
-│ │ ├── init.py
-
-│ │ ├── admin.py
-
-│ │ ├── apps.py
-
-│ │ ├── models.py
-
-│ │ ├── views.py
-
-│ │ ├── serializers.py
-
-│ │ ├── urls.py
-
-│ │ ├── tests.py
-
-│ │ └── management/
-
-│ └── manage.py
-
+│ ├── init.py
+│ ├── celery.py # Celery configuration
+│ ├── settings.py # Updated with payment config
+│ ├── urls.py # Updated routes
+│ └── wsgi.py
+├── listings/
+│ ├── migrations/
+│ ├── templates/ # Email templates
+│ │ └── listings/
+│ │ └── payment_confirmation.html
+│ ├── init.py
+│ ├── admin.py
+│ ├── apps.py
+│ ├── models.py # Updated with Payment model
+│ ├── serializers.py # Payment serializers
+│ ├── tasks.py # Celery tasks
+│ ├── tests.py
+│ ├── urls.py # Payment endpoints
+│ └── views.py # Payment views
+├── requirements.txt
+├── .env # Payment credentials
+└── manage.py
 
 ---
 
-## 🚀 Features
+## Key Features
 
-- 🔐 **Custom User Model** with email and role fields
-- 🏠 **Property Listings** including title, description, location, price, etc.
-- 🧪 **Unit Tests** for major components
-- 🌱 **Seeding Script** for sample data
-- 🧩 **Modular App Structure** for scalability
+### Core Functionality
+- **Custom User Model** with roles (guest/host/admin)
+- **Property Listings** management
+- **Booking System** with date validation
+- **Review System** with rating constraints
+
+### Payment Integration
+- 💳 **Chapa Payment Gateway** integration
+- 🔐 Secure webhook handling with HMAC verification
+- 📧 Automated payment confirmation emails
+- 🔄 Async payment status updates via Celery
+- 📊 Payment tracking and audit logs
+
+### Development Features
+- 🧪 Comprehensive unit tests
+- 📊 Admin dashboard for payment monitoring
+- 🌐 CORS configured for frontend access
+- 📝 API documentation with Swagger
 
 ---
 
-## 📦 Requirements
+## Requirements
 
 - Python 3.10+
-- Django 4.x
-- pip / virtualenv
+- Django 4.2+
+- Redis (for Celery)
+- PostgreSQL (production) / SQLite (development)
 
 ---
 
-## 🛠️ Installation
+## 🛠️  Installation
 
 1. **Clone the project:**
 
 ```bash
-git clone https://github.com/your-username/alx_travel_app_0x00.git
-cd alx_travel_app_0x00
-```
-
-2. Set up a virtual environment:
-
-```bash
+git clone https://github.com/ peterayad-eng/alx_travel_app_0x02.git
+cd alx_travel_app
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate
 ```
 
-3. Install dependencies:
+2. Install dependencies:
 
 ```bash
 pip install -r alx_travel_app/requirement.txt
 ```
 
-4. Apply migrations:
+3. Apply migrations:
 
 ```bash
-cd alx_travel_app
 python manage.py migrate
 ```
 
-5. Create a superuser (for admin access):
+4. Create a superuser (for admin access):
 
 ```bash
 python manage.py createsuperuser
 ```
 
-6. Seed data:
-
-```bash
-python manage.py seed_listings
-```
-
-7. Run the development server:
+5. Run the development server:
 
 ```bash
 python manage.py runserver
-```
+```    
 
 ---
 
@@ -126,6 +118,11 @@ python manage.py runserver
 ### Bookings
 - `GET /api/bookings/` - List your bookings
 - `POST /api/bookings/` - Create new booking
+- `POST /api/bookings/{id}/initiate-payment/` - Start payment
+
+### Payments
+- `GET /api/payments/` - List payments (admin)
+- `POST /api/bookings/{id}/payment-webhook/` - Chapa webhook
 
 ---
 
